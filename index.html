@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메리크리스마스</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    (function(d) {
+      var config = {
+        kitId: 'nga4jea',
+        scriptTimeout: 3000,
+        async: true
+      },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+    })(document);
+  </script>
+  <script src="sketch.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <svg id="candleClockSvg" viewBox="0 0 1600 900" role="img" aria-label="메리크리스마스">
+      <defs>
+        <radialGradient id="flameGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f2c94c" stop-opacity="0.7" />
+          <stop offset="45%" stop-color="#e06533" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#e06533" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="candleMeltClip">
+          <path id="meltClipPath" d="M 400 760 L 400 180 L 1200 180 L 1200 760 Z" />
+        </clipPath>
+      </defs>
+
+      <g id="clockStarsLayer"></g>
+      <rect id="candleWick" x="796.5" y="185" width="7" height="26" rx="3.5" fill="#ffffff" />
+
+      <g clip-path="url(#candleMeltClip)">
+        <g id="treeCandleLayer"></g>
+      </g>
+
+      <circle id="flameHalo" class="flame-halo" cx="800" cy="162" r="56" fill="url(#flameGlowGrad)" />
+      <g id="flameGroup" transform="translate(800, 187)">
+        <path class="flame-outer" fill="#DE6332"
+          d="M 0 -54 C 13 -54 24 -30 24 -15 C 24 -2 14 4 0 4 C -14 4 -24 -2 -24 -15 C -24 -30 -13 -54 0 -54 Z" />
+        <path class="flame-inner" fill="#F5CA43"
+          d="M 0 -34 C 7.5 -34 13 -19 13 -10 C 13 -2.5 7.5 1 0 1 C -7.5 1 -13 -2.5 -13 -10 C -13 -19 -7.5 -34 0 -34 Z" />
+      </g>
+    </svg>
+
+    <!-- 시계 설정 패널 (기본 숨김, Cmd + 0 / Ctrl + 0 으로 열고 닫기) -->
+    <div id="controlPanel" class="control-panel" hidden>
+      <div class="slider-group">
+        <label for="hourSlider">시</label>
+        <input id="hourSlider" type="range" min="1" max="12" value="12" />
+      </div>
+
+      <div class="slider-group">
+        <label for="minuteSlider">분</label>
+        <input id="minuteSlider" type="range" min="0" max="60" step="0.1" value="0" />
+      </div>
+
+      <div class="panel-buttons">
+        <button id="fastForwardBtn" type="button">빨리 녹아라~</button>
+        <button id="syncNowBtn" type="button">지금 시간으로</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
